@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
+import type { User } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -32,9 +33,9 @@ export default function AdminUsers() {
 
   const [searchTerm, setSearchTerm] = useState("");
   const [isPromoteDialogOpen, setIsPromoteDialogOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<any>(null);
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
 
-  const { data: users, isLoading: usersLoading, error } = useQuery({
+  const { data: users, isLoading: usersLoading, error } = useQuery<User[]>({
     queryKey: ['/api/admin/users'],
     enabled: isAuthenticated && user?.isAdmin,
   });

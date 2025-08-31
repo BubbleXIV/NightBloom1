@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Users, ChevronRight } from "lucide-react";
-import type { Staff } from "@shared/schema";
+import type { Staff, AltCharacter } from "@shared/schema";
 
 interface StaffCardProps {
   staff: Staff;
@@ -15,7 +15,7 @@ interface StaffCardProps {
 export function StaffCard({ staff }: StaffCardProps) {
   const [showAlts, setShowAlts] = useState(false);
 
-  const { data: altCharacters, isLoading } = useQuery({
+  const { data: altCharacters, isLoading } = useQuery<AltCharacter[]>({
     queryKey: ['/api/staff', staff.id, 'alts'],
     enabled: showAlts,
   });

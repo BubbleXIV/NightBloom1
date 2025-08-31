@@ -239,12 +239,14 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getVisibleMenuItems(categoryId?: string): Promise<MenuItem[]> {
-    const query = db.select().from(menuItems).where(eq(menuItems.isVisible, true));
     if (categoryId) {
-      return await query.where(eq(menuItems.categoryId, categoryId))
+      return await db.select().from(menuItems)
+        .where(eq(menuItems.isVisible, true) && eq(menuItems.categoryId, categoryId))
         .orderBy(asc(menuItems.displayOrder), asc(menuItems.name));
     }
-    return await query.orderBy(asc(menuItems.displayOrder), asc(menuItems.name));
+    return await db.select().from(menuItems)
+      .where(eq(menuItems.isVisible, true))
+      .orderBy(asc(menuItems.displayOrder), asc(menuItems.name));
   }
 
   async createMenuItem(itemData: InsertMenuItem): Promise<MenuItem> {

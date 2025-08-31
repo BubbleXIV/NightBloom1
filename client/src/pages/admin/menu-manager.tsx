@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
+import type { MenuCategory, MenuItem } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -42,17 +43,17 @@ export default function MenuManager() {
   const [isAddItemDialogOpen, setIsAddItemDialogOpen] = useState(false);
   const [isEditCategoryDialogOpen, setIsEditCategoryDialogOpen] = useState(false);
   const [isEditItemDialogOpen, setIsEditItemDialogOpen] = useState(false);
-  const [editingCategory, setEditingCategory] = useState<any>(null);
-  const [editingItem, setEditingItem] = useState<any>(null);
+  const [editingCategory, setEditingCategory] = useState<MenuCategory | null>(null);
+  const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
   const [ingredientInput, setIngredientInput] = useState("");
   const [itemIngredients, setItemIngredients] = useState<string[]>([]);
 
-  const { data: categories, isLoading: categoriesLoading } = useQuery({
+  const { data: categories, isLoading: categoriesLoading } = useQuery<MenuCategory[]>({
     queryKey: ['/api/admin/menu/categories'],
     enabled: isAuthenticated && user?.isAdmin,
   });
 
-  const { data: menuItems, isLoading: itemsLoading } = useQuery({
+  const { data: menuItems, isLoading: itemsLoading } = useQuery<MenuItem[]>({
     queryKey: ['/api/admin/menu/items', selectedCategory].filter(Boolean),
     enabled: isAuthenticated && user?.isAdmin,
   });

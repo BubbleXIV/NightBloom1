@@ -108,8 +108,8 @@ export function PageBuilder({
         return (
           <div style={baseStyles}>
             <Button
-              variant={element.content.variant || 'primary'}
-              size={element.content.size || 'md'}
+              variant={element.content.variant === 'primary' ? 'default' : element.content.variant || 'default'}
+              size={element.content.size === 'md' ? 'default' : element.content.size || 'default'}
               className="inline-flex"
               onClick={(e) => e.preventDefault()}
             >
@@ -145,11 +145,12 @@ export function PageBuilder({
 
       case 'columns':
         return (
-          <div style={baseStyles} className="grid gap-6" 
-               style={{
-                 ...baseStyles,
-                 gridTemplateColumns: element.content.columns?.map((col: any) => col.width).join(' ') || 'repeat(2, 1fr)'
-               }}>
+          <div 
+            className="grid gap-6" 
+            style={{
+              ...baseStyles,
+              gridTemplateColumns: element.content.columns?.map((col: any) => col.width).join(' ') || 'repeat(2, 1fr)'
+            }}>
             {(element.content.columns || []).map((column: any, index: number) => (
               <div key={column.id || index} className="space-y-4">
                 {column.content?.map((nestedElement: AnyPageElement) => (

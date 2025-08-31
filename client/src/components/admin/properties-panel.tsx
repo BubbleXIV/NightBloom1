@@ -253,30 +253,27 @@ export function PropertiesPanel({ selectedElement, onElementUpdate }: Properties
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => updateStyles({ 
-                    fontStyle: selectedElement.styles?.fontStyle === 'italic' ? 'normal' : 'italic' 
-                  })}
+                  onClick={() => {/* Italic not supported in current styles interface */}}
                   data-testid="toggle-italic"
+                  disabled
                 >
                   <Italic className="h-4 w-4" />
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => updateStyles({ 
-                    textDecoration: selectedElement.styles?.textDecoration === 'underline' ? 'none' : 'underline' 
-                  })}
+                  onClick={() => {/* Underline not supported in current styles interface */}}
                   data-testid="toggle-underline"
+                  disabled
                 >
                   <Underline className="h-4 w-4" />
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => updateStyles({ 
-                    textDecoration: selectedElement.styles?.textDecoration === 'line-through' ? 'none' : 'line-through' 
-                  })}
+                  onClick={() => {/* Strikethrough not supported in current styles interface */}}
                   data-testid="toggle-strikethrough"
+                  disabled
                 >
                   <Strikethrough className="h-4 w-4" />
                 </Button>

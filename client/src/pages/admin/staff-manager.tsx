@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
+import type { Staff, AltCharacter } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -35,15 +36,15 @@ export default function StaffManager() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isAltDialogOpen, setIsAltDialogOpen] = useState(false);
-  const [editingStaff, setEditingStaff] = useState<any>(null);
-  const [selectedStaffForAlts, setSelectedStaffForAlts] = useState<any>(null);
+  const [editingStaff, setEditingStaff] = useState<Staff | null>(null);
+  const [selectedStaffForAlts, setSelectedStaffForAlts] = useState<Staff | null>(null);
 
-  const { data: staff, isLoading: staffLoading } = useQuery({
+  const { data: staff, isLoading: staffLoading } = useQuery<Staff[]>({
     queryKey: ['/api/admin/staff'],
     enabled: isAuthenticated && user?.isAdmin,
   });
 
-  const { data: altCharacters, isLoading: altsLoading } = useQuery({
+  const { data: altCharacters, isLoading: altsLoading } = useQuery<AltCharacter[]>({
     queryKey: ['/api/staff', selectedStaffForAlts?.id, 'alts'],
     enabled: !!selectedStaffForAlts,
   });

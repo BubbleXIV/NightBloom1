@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
+import type { Page } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -39,7 +40,7 @@ export default function PageEditor() {
   const [isNewPageDialogOpen, setIsNewPageDialogOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
-  const { data: pages, isLoading: pagesLoading } = useQuery({
+  const { data: pages, isLoading: pagesLoading } = useQuery<Page[]>({
     queryKey: ['/api/admin/pages'],
     enabled: isAuthenticated && user?.isAdmin,
   });

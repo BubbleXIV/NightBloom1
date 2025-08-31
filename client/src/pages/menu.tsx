@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import type { MenuCategory, MenuItem } from "@shared/schema";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { MenuItemCard } from "@/components/menu/menu-item";
@@ -11,11 +12,11 @@ import { AlertCircle, Utensils, Wine } from "lucide-react";
 export default function Menu() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
-  const { data: categories, isLoading: categoriesLoading } = useQuery({
+  const { data: categories, isLoading: categoriesLoading } = useQuery<MenuCategory[]>({
     queryKey: ['/api/menu/categories'],
   });
 
-  const { data: menuItems, isLoading: itemsLoading } = useQuery({
+  const { data: menuItems, isLoading: itemsLoading } = useQuery<MenuItem[]>({
     queryKey: ['/api/menu/items', selectedCategory].filter(Boolean),
   });
 

@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import type { Staff } from "@shared/schema";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { StaffCard } from "@/components/staff/staff-card";
@@ -7,7 +8,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
 
 export default function Staff() {
-  const { data: staff, isLoading, error } = useQuery({
+  const { data: staff, isLoading, error } = useQuery<Staff[]>({
     queryKey: ['/api/staff'],
   });
 

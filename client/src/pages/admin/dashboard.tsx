@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
+import type { Page, Staff, MenuCategory } from "@shared/schema";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -25,17 +26,17 @@ export default function AdminDashboard() {
   const { user, isAuthenticated, isLoading } = useAuth();
   const { toast } = useToast();
 
-  const { data: pages, isLoading: pagesLoading } = useQuery({
+  const { data: pages, isLoading: pagesLoading } = useQuery<Page[]>({
     queryKey: ['/api/admin/pages'],
     enabled: isAuthenticated && user?.isAdmin,
   });
 
-  const { data: staff, isLoading: staffLoading } = useQuery({
+  const { data: staff, isLoading: staffLoading } = useQuery<Staff[]>({
     queryKey: ['/api/admin/staff'],
     enabled: isAuthenticated && user?.isAdmin,
   });
 
-  const { data: menuCategories, isLoading: menuLoading } = useQuery({
+  const { data: menuCategories, isLoading: menuLoading } = useQuery<MenuCategory[]>({
     queryKey: ['/api/admin/menu/categories'],
     enabled: isAuthenticated && user?.isAdmin,
   });
